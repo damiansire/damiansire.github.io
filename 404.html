@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Esta dirección cambió</title>
+    <!-- GitHub Pages serves this page for any address of damiansire.github.io that no project
+         answers. A renamed repo leaves its old Pages address dead (GitHub redirects the repo, not
+         its site), so each old path is sent to the new one, keeping the rest of the address. -->
+    <script>
+      (function () {
+        var mudados = { '/angular-signals-playground': '/angular-signals-adventure' };
+        var ruta = location.pathname;
+        for (var viejo in mudados) {
+          if (ruta === viejo || ruta.indexOf(viejo + '/') === 0) {
+            location.replace(mudados[viejo] + ruta.slice(viejo.length) + location.search + location.hash);
+            return;
+          }
+        }
+      })();
+    </script>
+    <style>
+      body { font-family: system-ui, sans-serif; max-width: 34rem; margin: 4rem auto; padding: 0 1.5rem; line-height: 1.5; }
+    </style>
+  </head>
+  <body>
+    <h1>Esta página no existe</h1>
+    <p>
+      ¿Buscabas la aventura de Angular Signals? Ahora está en
+      <a href="/angular-signals-adventure/">damiansire.github.io/angular-signals-adventure</a>.
+    </p>
+    <p>Lo demás que hago está en <a href="https://damiansire.com">damiansire.com</a>.</p>
+  </body>
+</html>
