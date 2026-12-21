@@ -10,11 +10,27 @@
          its site), so each old path is sent to the new one, keeping the rest of the address. -->
     <script>
       (function () {
-        var mudados = { '/angular-signals-playground': '/angular-signals-adventure' };
+        // Each old path, its new one, and the GoatCounter that keeps counting the visits that still
+        // arrive through the old address (with the old path, so the old links can be found).
+        var mudados = {
+          '/angular-signals-playground': {
+            nueva: '/angular-signals-adventure',
+            contador: 'https://angular-signals-playground.goatcounter.com/count',
+          },
+        };
         var ruta = location.pathname;
         for (var viejo in mudados) {
           if (ruta === viejo || ruta.indexOf(viejo + '/') === 0) {
-            location.replace(mudados[viejo] + ruta.slice(viejo.length) + location.search + location.hash);
+            var mudado = mudados[viejo];
+            if (!navigator.webdriver) {
+              var visita = new URLSearchParams({ p: ruta });
+              if (document.referrer) visita.set('r', document.referrer);
+              // keepalive lets the count go out while the page is already leaving.
+              fetch(mudado.contador + '?' + visita, { mode: 'no-cors', keepalive: true }).catch(
+                function () {},
+              );
+            }
+            location.replace(mudado.nueva + ruta.slice(viejo.length) + location.search + location.hash);
             return;
           }
         }
