@@ -10,19 +10,21 @@
          its site), so each old path is sent to the new one, keeping the rest of the address. -->
     <script>
       (function () {
-        // Each old path, its new one, and the GoatCounter that keeps counting the visits that still
-        // arrive through the old address (with the old path, so the old links can be found).
+        // Each old path and its new one. With a GoatCounter, it keeps counting the visits that still arrive
+        // through the old address (with the old path, so the old links can be found). The page of Vamoose
+        // promises that nothing leaves the computer of the person, so it has none.
         var mudados = {
           '/angular-signals-playground': {
             nueva: '/angular-signals-adventure',
             contador: 'https://angular-signals-playground.goatcounter.com/count',
           },
+          '/web-ar-hand-tracking': { nueva: '/vamoose' },
         };
         var ruta = location.pathname;
         for (var viejo in mudados) {
           if (ruta === viejo || ruta.indexOf(viejo + '/') === 0) {
             var mudado = mudados[viejo];
-            if (!navigator.webdriver) {
+            if (mudado.contador && !navigator.webdriver) {
               var visita = new URLSearchParams({ p: ruta });
               if (document.referrer) visita.set('r', document.referrer);
               // keepalive lets the count go out while the page is already leaving.
@@ -45,6 +47,8 @@
     <p>
       ¿Buscabas la aventura de Angular Signals? Ahora está en
       <a href="/angular-signals-adventure/">damiansire.github.io/angular-signals-adventure</a>.
+      ¿Y desaparecer de una videollamada? En
+      <a href="/vamoose/">damiansire.github.io/vamoose</a>.
     </p>
     <p>Lo demás que hago está en <a href="https://damiansire.com">damiansire.com</a>.</p>
   </body>
